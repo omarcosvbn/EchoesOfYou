@@ -1,11 +1,13 @@
 using UnityEngine;
 
 public class Npc : MonoBehaviour{
+    [SerializeField] string id;
     [SerializeField] Sprite image;
     [SerializeField] Transform player;
     [SerializeField] float imageScale = 1f;
     [SerializeField] float interactionDistance = 3f;
 
+    public string Id => id;
     public bool IsInteractable { get; private set; }
 
     GameObject interactable;

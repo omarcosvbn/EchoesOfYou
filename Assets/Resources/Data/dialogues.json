@@ -1,0 +1,63 @@
+{
+  "dialogues": [
+    {
+      "id": "dlg_beggar_available",
+      "npcId": "beggar_01",
+      "speaker": "Mendigo",
+      "taskId": "task_beggar_coin",
+      "taskState": "Available",
+      "start": "greeting",
+      "nodes": [
+        {
+          "id": "greeting",
+          "text": "Por favor... será que tem uma moeda para mim?",
+          "choices": [
+            { "text": "Dar uma moeda.", "next": "thanks", "action": "complete", "coinCost": 1 },
+            { "text": "Perguntar o que aconteceu.", "next": "story" },
+            { "text": "Ignorar e seguir caminho.", "next": "ignored", "action": "fail" }
+          ]
+        },
+        {
+          "id": "story",
+          "text": "Perdi o emprego no inverno passado. Depois a casa. Agora a rua é o que me resta.",
+          "choices": [
+            { "text": "Dar uma moeda.", "next": "thanks", "action": "complete", "coinCost": 1 },
+            { "text": "Ignorar e seguir caminho.", "next": "ignored", "action": "fail" }
+          ]
+        },
+        {
+          "id": "thanks",
+          "text": "Obrigado. Hoje ninguém tinha parado.",
+          "next": ""
+        },
+        {
+          "id": "ignored",
+          "text": "...",
+          "next": ""
+        }
+      ]
+    },
+    {
+      "id": "dlg_beggar_completed",
+      "npcId": "beggar_01",
+      "speaker": "Mendigo",
+      "taskId": "task_beggar_coin",
+      "taskState": "Completed",
+      "start": "hello",
+      "nodes": [
+        { "id": "hello", "text": "Que o dia lhe corra bem.", "next": "" }
+      ]
+    },
+    {
+      "id": "dlg_beggar_failed",
+      "npcId": "beggar_01",
+      "speaker": "Mendigo",
+      "taskId": "task_beggar_coin",
+      "taskState": "Failed",
+      "start": "silence",
+      "nodes": [
+        { "id": "silence", "text": "(O mendigo desvia o olhar.)", "next": "" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "tasks": [
+    {
+      "id": "task_beggar_coin",
+      "title": "Uma moeda",
+      "description": "Um mendigo pede dinheiro.",
+      "empathyIfCompleted": 1.0,
+      "empathyIfFailed": 0.0
+    }
+  ]
+}
