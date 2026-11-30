@@ -26,9 +26,15 @@ public class Npc : MonoBehaviour{
         }
 
         float distance = direction.magnitude;
+        bool wasInteractable = IsInteractable;
         IsInteractable = distance < interactionDistance &&
                          Physics.Raycast(transform.position, direction.normalized, out RaycastHit hit, distance) &&
                          hit.transform == player;
+
+        if(IsInteractable != wasInteractable){
+            PlayTestLogger.SetNearNpc(id, IsInteractable);
+            PlayTestLogger.Write("event", IsInteractable ? "npc_in_range" : "npc_out_of_range", id, distance);
+        }
 
         interactable.SetActive(IsInteractable);
     }

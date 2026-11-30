@@ -41,7 +41,9 @@ public class TaskManager : MonoBehaviour{
 
     public void Complete(string taskId, int coinCost){
         if(IsFinished(taskId)) return;
+        int coinsBefore = coins;
         coins = Mathf.Max(0, coins - coinCost);
+        PlayTestLogger.Write("state", "coins", coinsBefore, coins);
         RecordEmpathy(taskId, true);
         SetState(taskId, TaskState.Completed);
     }
@@ -60,11 +62,14 @@ public class TaskManager : MonoBehaviour{
     void RecordEmpathy(string taskId, bool completed){
         TaskData task = GameData.GetTask(taskId);
         if(task == null) return;
+        float averageBefore = EmpathyAverage;
         empathyResults.Add(completed ? task.empathyIfCompleted : task.empathyIfFailed);
+        PlayTestLogger.Write("state", "empathy_avg", taskId, averageBefore, EmpathyAverage);
     }
 
     void SetState(string taskId, TaskState state){
         states[taskId] = state;
+        PlayTestLogger.Write("event", "task_" + (state == TaskState.Active ? "accepted" : state.ToString().ToLowerInvariant()), taskId, coins);
         TaskChanged?.Invoke(taskId, state);
         Debug.Log("Task " + taskId + " -> " + state + " | coins: " + coins + " | empathy avg: " + EmpathyAverage);
     }
