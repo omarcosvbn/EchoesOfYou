@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -5,6 +6,8 @@ using UnityEngine.InputSystem;
 // Starts a dialogue when the player presses E near an interactable Npc and runs it node by node.
 // Keys: E = interact / continue, 1-9 = pick a choice.
 public class DialogueRunner : MonoBehaviour{
+    public static event Action DialogueEnded;
+
     [SerializeField] DialogueView view;
     [SerializeField] Player player;
 
@@ -19,7 +22,7 @@ public class DialogueRunner : MonoBehaviour{
     int nodesRead;
 
     void Start(){
-        npcs = FindObjectsByType<Npc>(FindObjectsSortMode.None);
+        npcs = FindObjectsByType<Npc>(FindObjectsInactive.Include, FindObjectsSortMode.None);
         if(player == null) player = FindFirstObjectByType<Player>();
     }
 
@@ -49,11 +52,15 @@ public class DialogueRunner : MonoBehaviour{
     }
 
     void TryStart(){
-        foreach(Npc npc in npcs){
-            if(npc == null || !npc.IsInteractable) continue;
+        Npc npc = null;
+        foreach(Npc candidate in npcs){
+            if(candidate == null || !candidate.isActiveAndEnabled || !candidate.IsInteractable) continue;
+            if(npc == null || candidate.DistanceToPlayer < npc.DistanceToPlayer) npc = candidate;
+        }
 
+        if(npc != null){
             PlayTestLogger.Write("action", "interact", npc.Id);
-            Dialogue dialogue = GameData.FindDialogue(npc.Id, TaskManager.Instance.GetState);
+            Dialogue dialogue = GameData.FindDialogue(npc.Id, TaskManager.Instance);
             if(dialogue == null){
                 Debug.LogWarning("No dialogue for npc id '" + npc.Id + "'");
                 return;
@@ -72,11 +79,20 @@ public class DialogueRunner : MonoBehaviour{
     }
 
     void ShowNode(string nodeId){
+        TaskManager tasks = TaskManager.Instance;
         node = current.GetNode(nodeId);
+        // Skip nodes whose conditions fail (e.g. lines that only exist after another task).
+        int guard = 0;
+        while(node != null && !tasks.CheckAll(node.conditions) && guard++ < 64){
+            node = current.GetNode(node.next);
+        }
         if(node == null){
             End();
             return;
         }
+
+        RunAction(node.action, 0);
+        tasks.ApplyFlags(node.setFlags);
 
         options.Clear();
         if(node.choices != null) options.AddRange(node.choices);
@@ -87,7 +103,8 @@ public class DialogueRunner : MonoBehaviour{
             optionsShownAt = Time.unscaledTime;
             PlayTestLogger.Write("event", "dialogue_options_shown", node.id, options.Count);
         }
-        view.Show(current.speaker, node.text, options, TaskManager.Instance.Coins);
+        string speaker = string.IsNullOrEmpty(node.speaker) ? current.speaker : node.speaker;
+        view.Show(speaker, node.text, options, tasks.Coins);
     }
 
     void Choose(int index){
@@ -101,12 +118,18 @@ public class DialogueRunner : MonoBehaviour{
             return;
         }
 
-        switch(choice.action){
+        RunAction(choice.action, choice.coinCost);
+        tasks.ApplyFlags(choice.setFlags);
+        ShowNode(choice.next);
+    }
+
+    void RunAction(string action, int coinCost){
+        TaskManager tasks = TaskManager.Instance;
+        switch(action){
             case "accept": tasks.Accept(current.taskId); break;
-            case "complete": tasks.Complete(current.taskId, choice.coinCost); break;
+            case "complete": tasks.Complete(current.taskId, coinCost); break;
             case "fail": tasks.Fail(current.taskId); break;
         }
-        ShowNode(choice.next);
     }
 
     void End(){
@@ -116,5 +139,6 @@ public class DialogueRunner : MonoBehaviour{
         options.Clear();
         view.Hide();
         if(player != null) player.enabled = true;
+        DialogueEnded?.Invoke();
     }
 }

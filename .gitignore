@@ -135,3 +135,6 @@ crashlytics-build.properties
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+/Assets/Prefabs/поездок 777это все.fbx
+/Assets/Prefabs/поездок 777это все.fbx.meta

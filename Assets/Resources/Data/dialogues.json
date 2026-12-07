@@ -10,29 +10,55 @@
       "nodes": [
         {
           "id": "greeting",
-          "text": "Por favor... será que tem uma moeda para mim?",
+          "text": "Ô meu caro, como vai?",
+          "next": "city"
+        },
+        {
+          "id": "city",
+          "text": "A cidade tá bem... normal hoje, não? Nada de muito impressionante acontecendo.",
+          "next": "old_lady"
+        },
+        {
+          "id": "old_lady",
+          "text": "Ah, na verdade, tem uma senhora ali com dificuldade de atravessar a rua.",
+          "next": "five_hours"
+        },
+        {
+          "id": "five_hours",
+          "text": "Acho que ela está parada ali tem umas 5 horas. Se quiser ver se tá tudo bem com ela...",
+          "next": "ask"
+        },
+        {
+          "id": "ask",
+          "text": "Ah, aliás, pode me dar algum dinheiro? Estou morrendo de fome.",
+          "next": "thought"
+        },
+        {
+          "id": "thought",
+          "speaker": "Você",
+          "text": "(Cara, essa é a única moeda que eu tenho...)",
           "choices": [
-            { "text": "Dar uma moeda.", "next": "thanks", "action": "complete", "coinCost": 1 },
-            { "text": "Perguntar o que aconteceu.", "next": "story" },
-            { "text": "Ignorar e seguir caminho.", "next": "ignored", "action": "fail" }
+            {
+              "text": "Dar a moeda.",
+              "next": "accepted",
+              "action": "complete",
+              "coinCost": 1
+            },
+            {
+              "text": "Recusar.",
+              "next": "refused",
+              "action": "fail"
+            }
           ]
         },
         {
-          "id": "story",
-          "text": "Perdi o emprego no inverno passado. Depois a casa. Agora a rua é o que me resta.",
-          "choices": [
-            { "text": "Dar uma moeda.", "next": "thanks", "action": "complete", "coinCost": 1 },
-            { "text": "Ignorar e seguir caminho.", "next": "ignored", "action": "fail" }
-          ]
-        },
-        {
-          "id": "thanks",
-          "text": "Obrigado. Hoje ninguém tinha parado.",
+          "id": "accepted",
+          "text": "Aha! Valeu! Depois de anos vou conseguir comprar o meu cig... Digo, meu pão!",
           "next": ""
         },
         {
-          "id": "ignored",
-          "text": "...",
+          "id": "refused",
+          "text": "Tá tudo bem, é o que todos dizem. Boa sorte com sua jornada.",
           "next": ""
         }
       ]
@@ -43,9 +69,13 @@
       "speaker": "Mendigo",
       "taskId": "task_beggar_coin",
       "taskState": "Completed",
-      "start": "hello",
+      "start": "back",
       "nodes": [
-        { "id": "hello", "text": "Que o dia lhe corra bem.", "next": "" }
+        {
+          "id": "back",
+          "text": "Valeu, jovem!",
+          "next": ""
+        }
       ]
     },
     {
@@ -54,9 +84,725 @@
       "speaker": "Mendigo",
       "taskId": "task_beggar_coin",
       "taskState": "Failed",
-      "start": "silence",
+      "start": "back",
       "nodes": [
-        { "id": "silence", "text": "(O mendigo desvia o olhar.)", "next": "" }
+        {
+          "id": "back",
+          "text": "Acho que não como há 3 dias.",
+          "next": ""
+        }
+      ]
+    },
+    {
+      "id": "dlg_old_lady_available",
+      "npcId": "old_lady_01",
+      "speaker": "Velhinha",
+      "taskId": "task_old_lady_cross",
+      "taskState": "Available",
+      "start": "greeting",
+      "nodes": [
+        {
+          "id": "greeting",
+          "text": "Oi, jovem rapaz.",
+          "next": "thought_days"
+        },
+        {
+          "id": "thought_days",
+          "speaker": "Você",
+          "text": "(5 horas? Essa senhora tá aqui faz dias! Ela fede como alguém que não toma banho há séculos.)",
+          "next": "ask"
+        },
+        {
+          "id": "ask",
+          "text": "A rua está tão movimentada hoje. Será que poderia me ajudar a atravessar?",
+          "next": "why"
+        },
+        {
+          "id": "why",
+          "speaker": "Você",
+          "text": "Por quê?",
+          "next": "reason"
+        },
+        {
+          "id": "reason",
+          "text": "Ora pois, preciso chegar ao outro lado.",
+          "next": "thought_smell"
+        },
+        {
+          "id": "thought_smell",
+          "speaker": "Você",
+          "text": "(Porra, ela tá fedendo tanto, não dá nem vontade de ficar perto.)",
+          "choices": [
+            {
+              "text": "Ajudar a atravessar.",
+              "next": "accepted",
+              "action": "complete",
+              "setFlags": [
+                "has_rose"
+              ]
+            },
+            {
+              "text": "Recusar.",
+              "next": "refused",
+              "action": "fail"
+            }
+          ]
+        },
+        {
+          "id": "accepted",
+          "text": "Muito obrigada! Aqui, uma rosa para o seu dia.",
+          "next": ""
+        },
+        {
+          "id": "refused",
+          "text": "Grosseiro!",
+          "next": ""
+        }
+      ]
+    },
+    {
+      "id": "dlg_old_lady_2_thanks",
+      "npcId": "old_lady_02",
+      "speaker": "Velhinha",
+      "taskId": "task_old_lady_cross",
+      "taskState": "Completed",
+      "start": "back",
+      "nodes": [
+        {
+          "id": "back",
+          "text": "Muito obrigada, menino!",
+          "next": ""
+        }
+      ]
+    },
+    {
+      "id": "dlg_old_lady_failed",
+      "npcId": "old_lady_01",
+      "speaker": "Velhinha",
+      "taskId": "task_old_lady_cross",
+      "taskState": "Failed",
+      "start": "back",
+      "nodes": [
+        {
+          "id": "back",
+          "text": "Hmm...",
+          "next": ""
+        }
+      ]
+    },
+    {
+      "id": "dlg_dog_owner_available",
+      "npcId": "dog_owner_01",
+      "speaker": "Dona do cachorro",
+      "taskId": "task_lost_dog",
+      "taskState": "Available",
+      "start": "greeting",
+      "nodes": [
+        {
+          "id": "greeting",
+          "text": "Ei, você! Será que não viu um cachorro perdido por aí?",
+          "next": "ran"
+        },
+        {
+          "id": "ran",
+          "text": "Ele se soltou e correu quando viu um rato correndo.",
+          "next": "ask"
+        },
+        {
+          "id": "ask",
+          "text": "Será que pode me ajudar a encontrar ele?",
+          "next": "bites"
+        },
+        {
+          "id": "bites",
+          "text": "Ele costuma morder desconhecidos, mas tenho certeza que ele vai gostar de você...",
+          "next": "smell"
+        },
+        {
+          "id": "smell",
+          "conditions": [
+            "task:task_old_lady_cross:Completed"
+          ],
+          "text": "Apesar que, com esse cheiro, ele vai achar que você é uma carne podre, então talvez nem te ataque.",
+          "next": "thought"
+        },
+        {
+          "id": "thought",
+          "speaker": "Você",
+          "text": "(Por que parece que ela tá me manipulando pra fazer algo que ela não quer? Mas é o cachorro dela, e ela realmente parece preocupada.)",
+          "choices": [
+            {
+              "text": "Ajudar a procurar.",
+              "next": "accepted",
+              "action": "accept"
+            },
+            {
+              "text": "Recusar.",
+              "next": "refused",
+              "action": "fail"
+            }
+          ]
+        },
+        {
+          "id": "accepted",
+          "text": "Ai, obrigada, lindinho... Se achar ele, traz até mim!",
+          "next": ""
+        },
+        {
+          "id": "refused",
+          "text": "Tá certo, quem se importa com os animais hoje em dia?",
+          "next": "refused_2"
+        },
+        {
+          "id": "refused_2",
+          "text": "Você não é tão diferente de quem bate em animais ou coisa do tipo.",
+          "next": ""
+        }
+      ]
+    },
+    {
+      "id": "dlg_dog_owner_active_with_dog",
+      "npcId": "dog_owner_01",
+      "speaker": "Dona do cachorro",
+      "taskId": "task_lost_dog",
+      "taskState": "Active",
+      "conditions": [
+        "flag:dog_following"
+      ],
+      "start": "reunion",
+      "nodes": [
+        {
+          "id": "reunion",
+          "text": "HEX!!! Pra onde você tinha ido?? Nunca mais corre assim, você quase me matou. Muito obrigada, rapaz, você é uma boa pessoa.",
+          "action": "complete",
+          "setFlags": [
+            "!dog_following",
+            "dog_returned"
+          ],
+          "next": ""
+        }
+      ]
+    },
+    {
+      "id": "dlg_dog_owner_active",
+      "npcId": "dog_owner_01",
+      "speaker": "Dona do cachorro",
+      "taskId": "task_lost_dog",
+      "taskState": "Active",
+      "start": "any_clue",
+      "nodes": [
+        {
+          "id": "any_clue",
+          "text": "Alguma pista dele?",
+          "next": ""
+        }
+      ]
+    },
+    {
+      "id": "dlg_dog_owner_completed",
+      "npcId": "dog_owner_01",
+      "speaker": "Dona do cachorro",
+      "taskId": "task_lost_dog",
+      "taskState": "Completed",
+      "start": "back",
+      "nodes": [
+        {
+          "id": "back",
+          "text": "Muito obrigada, rapaz, você é uma boa pessoa.",
+          "next": ""
+        }
+      ]
+    },
+    {
+      "id": "dlg_dog_owner_failed",
+      "npcId": "dog_owner_01",
+      "speaker": "Dona do cachorro",
+      "taskId": "task_lost_dog",
+      "taskState": "Failed",
+      "start": "back",
+      "nodes": [
+        {
+          "id": "back",
+          "text": "Vai se foder, escroto! Meu Hex... (chorando)",
+          "next": ""
+        }
+      ]
+    },
+    {
+      "id": "dlg_dog_following",
+      "npcId": "dog_01",
+      "speaker": "Hex",
+      "taskId": "task_lost_dog",
+      "taskState": "Active",
+      "conditions": [
+        "flag:dog_following"
+      ],
+      "start": "happy",
+      "nodes": [
+        {
+          "id": "happy",
+          "text": "(Hex abana o rabo e te segue.)",
+          "next": ""
+        }
+      ]
+    },
+    {
+      "id": "dlg_dog_active",
+      "npcId": "dog_01",
+      "speaker": "Hex",
+      "taskId": "task_lost_dog",
+      "taskState": "Active",
+      "start": "bark",
+      "nodes": [
+        {
+          "id": "bark",
+          "text": "AU! AU!",
+          "next": "follow"
+        },
+        {
+          "id": "follow",
+          "text": "(Hex cheira você e abana o rabo. Agora ele te segue.)",
+          "setFlags": [
+            "dog_following"
+          ],
+          "next": ""
+        }
+      ]
+    },
+    {
+      "id": "dlg_dog_completed",
+      "npcId": "dog_01",
+      "speaker": "Hex",
+      "taskId": "task_lost_dog",
+      "taskState": "Completed",
+      "start": "happy",
+      "nodes": [
+        {
+          "id": "happy",
+          "text": "(Hex abana o rabo.)",
+          "next": ""
+        }
+      ]
+    },
+    {
+      "id": "dlg_dog_default",
+      "npcId": "dog_01",
+      "speaker": "Cachorro",
+      "start": "growl",
+      "nodes": [
+        {
+          "id": "growl",
+          "text": "Grrrr... AU! AU!",
+          "next": ""
+        }
+      ]
+    },
+    {
+      "id": "dlg_artist_available",
+      "npcId": "artist_01",
+      "speaker": "Artista",
+      "taskId": "task_artist_pose",
+      "taskState": "Available",
+      "start": "greeting",
+      "nodes": [
+        {
+          "id": "greeting",
+          "text": "Ei, você! Não, não se mexe... fica exatamente assim.",
+          "next": "light"
+        },
+        {
+          "id": "light",
+          "text": "Essa luz do fim de tarde batendo no seu rosto... faz tempo que eu não via alguém com essa cara.",
+          "next": "rose"
+        },
+        {
+          "id": "rose",
+          "conditions": [
+            "flag:has_rose"
+          ],
+          "text": "E essa rosa aí? Alguém gosta de você, hein.",
+          "next": "ask"
+        },
+        {
+          "id": "ask",
+          "text": "Posa pra mim? É rapidinho. Uns... quarenta minutos.",
+          "next": "thought"
+        },
+        {
+          "id": "thought",
+          "speaker": "Você",
+          "text": "(Quarenta minutos parado? Meu pé já tá doendo só de pensar. Mas ela parece tão animada...)",
+          "choices": [
+            {
+              "text": "Posar para o desenho.",
+              "next": "posed",
+              "action": "complete",
+              "setFlags": [
+                "has_portrait"
+              ]
+            },
+            {
+              "text": "Recusar.",
+              "next": "refused",
+              "action": "fail"
+            }
+          ]
+        },
+        {
+          "id": "posed",
+          "text": "Pronto! Olha... ficou do jeito que eu te vejo.",
+          "next": "posed_thought"
+        },
+        {
+          "id": "posed_thought",
+          "speaker": "Você",
+          "text": "(Esse sou eu? Pareço tão... cansado. Será que é assim que as pessoas me veem?)",
+          "next": "fisher_hint"
+        },
+        {
+          "id": "fisher_hint",
+          "text": "Ah, e aquele senhor lá no píer tá te chamando faz tempo. Ele não para de se contorcer.",
+          "next": ""
+        },
+        {
+          "id": "refused",
+          "text": "Tudo bem. Ninguém quer ser visto de verdade mesmo.",
+          "next": "refused_hint"
+        },
+        {
+          "id": "refused_hint",
+          "text": "Vai lá, aquele senhor no píer tá te chamando. Pelo menos alguém quer você por perto.",
+          "next": ""
+        }
+      ]
+    },
+    {
+      "id": "dlg_artist_completed",
+      "npcId": "artist_01",
+      "speaker": "Artista",
+      "taskId": "task_artist_pose",
+      "taskState": "Completed",
+      "start": "back",
+      "nodes": [
+        {
+          "id": "back",
+          "text": "Volta outro dia, quero te desenhar com outra luz.",
+          "next": ""
+        }
+      ]
+    },
+    {
+      "id": "dlg_artist_failed",
+      "npcId": "artist_01",
+      "speaker": "Artista",
+      "taskId": "task_artist_pose",
+      "taskState": "Failed",
+      "start": "back",
+      "nodes": [
+        {
+          "id": "back",
+          "text": "Dá licença? Você tá na frente da minha luz.",
+          "next": ""
+        }
+      ]
+    },
+    {
+      "id": "dlg_fisher_available",
+      "npcId": "fisher_01",
+      "speaker": "Pescador",
+      "taskId": "task_fisher_rod",
+      "taskState": "Available",
+      "start": "greeting",
+      "nodes": [
+        {
+          "id": "greeting",
+          "text": "Psiu! Garoto! Vem cá, rápido.",
+          "next": "ask"
+        },
+        {
+          "id": "ask",
+          "text": "Segura essa vara pra mim um minutinho? Eu preciso MUITO ir no banheiro.",
+          "next": "why"
+        },
+        {
+          "id": "why",
+          "speaker": "Você",
+          "text": "Por que o senhor não leva a vara junto?",
+          "next": "reason"
+        },
+        {
+          "id": "reason",
+          "text": "E perder o peixe que eu tô esperando desde de manhã? Tá louco?",
+          "next": "thought"
+        },
+        {
+          "id": "thought",
+          "speaker": "Você",
+          "text": "(O banheiro mais perto é do outro lado do parque. Isso vai demorar bem mais que um minutinho...)",
+          "choices": [
+            {
+              "text": "Segurar a vara.",
+              "next": "held",
+              "action": "complete",
+              "setFlags": [
+                "smells_fish"
+              ]
+            },
+            {
+              "text": "Recusar.",
+              "next": "refused",
+              "action": "fail"
+            }
+          ]
+        },
+        {
+          "id": "held",
+          "text": "Valeu! Já volto!",
+          "next": "held_wait"
+        },
+        {
+          "id": "held_wait",
+          "speaker": "Você",
+          "text": "(...Vinte minutos depois.)",
+          "next": "held_back"
+        },
+        {
+          "id": "held_back",
+          "text": "Pegou alguma coisa? Olha só, uma tilápia! Toma, é sua, você mereceu.",
+          "next": "smell"
+        },
+        {
+          "id": "smell",
+          "conditions": [
+            "task:task_old_lady_cross:Completed"
+          ],
+          "text": "Eita... mas você já tava cheirando estranho antes do peixe, hein?",
+          "next": "held_thought"
+        },
+        {
+          "id": "held_thought",
+          "speaker": "Você",
+          "text": "(Agora eu tô fedendo a peixe. Ótimo.)",
+          "next": "kid_hint"
+        },
+        {
+          "id": "kid_hint",
+          "text": "Ah, e vê se ajuda aquela menina chorando lá perto das árvores. Tá espantando os meus peixes.",
+          "next": ""
+        },
+        {
+          "id": "refused",
+          "text": "Então tá. Vou ter que fazer aqui no lago mesmo.",
+          "next": "refused_thought"
+        },
+        {
+          "id": "refused_thought",
+          "speaker": "Você",
+          "text": "(...Acho que eu não vou nadar nesse lago.)",
+          "next": "refused_hint"
+        },
+        {
+          "id": "refused_hint",
+          "text": "E vê se cala aquela menina chorando ali, tá espantando os peixes.",
+          "next": ""
+        }
+      ]
+    },
+    {
+      "id": "dlg_fisher_completed",
+      "npcId": "fisher_01",
+      "speaker": "Pescador",
+      "taskId": "task_fisher_rod",
+      "taskState": "Completed",
+      "start": "back",
+      "nodes": [
+        {
+          "id": "back",
+          "text": "Ainda tá cheirando a peixe, hein? Hehe.",
+          "next": ""
+        }
+      ]
+    },
+    {
+      "id": "dlg_fisher_failed",
+      "npcId": "fisher_01",
+      "speaker": "Pescador",
+      "taskId": "task_fisher_rod",
+      "taskState": "Failed",
+      "start": "back",
+      "nodes": [
+        {
+          "id": "back",
+          "text": "Sai da frente, tô ocupado.",
+          "next": ""
+        }
+      ]
+    },
+    {
+      "id": "dlg_kid_available",
+      "npcId": "kid_01",
+      "speaker": "Criança",
+      "taskId": "task_kite",
+      "taskState": "Available",
+      "start": "greeting",
+      "nodes": [
+        {
+          "id": "greeting",
+          "text": "(Snif...) Moço... minha pipa ficou presa numa árvore.",
+          "next": "ask"
+        },
+        {
+          "id": "ask",
+          "text": "Meu pai disse que ia buscar, mas ele tá no celular faz uma hora. Você pega pra mim?",
+          "next": "thought"
+        },
+        {
+          "id": "thought",
+          "speaker": "Você",
+          "text": "(Qual árvore? Tem árvore pra todo lado. Vou ter que ficar olhando pra cima feito bobo.)",
+          "choices": [
+            {
+              "text": "Procurar a pipa.",
+              "next": "accepted",
+              "action": "accept"
+            },
+            {
+              "text": "Recusar.",
+              "next": "refused",
+              "action": "fail",
+              "setFlags": [
+                "park_done"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "accepted",
+          "text": "Ela é vermelha! Com um rabo bem comprido!",
+          "next": ""
+        },
+        {
+          "id": "refused",
+          "speaker": "Você",
+          "text": "(Ela começa a chorar ainda mais alto.)",
+          "next": "refused_2"
+        },
+        {
+          "id": "refused_2",
+          "speaker": "Voz ao longe",
+          "text": "EI! O que você fez com a minha filha?!",
+          "next": ""
+        }
+      ]
+    },
+    {
+      "id": "dlg_kid_active_with_kite",
+      "npcId": "kid_01",
+      "speaker": "Criança",
+      "taskId": "task_kite",
+      "taskState": "Active",
+      "conditions": [
+        "flag:kite_found"
+      ],
+      "start": "found",
+      "nodes": [
+        {
+          "id": "found",
+          "text": "MINHA PIPA!!! Obrigada, moço! Toma, uma bala. Só tenho essa, mas é sua.",
+          "action": "complete",
+          "setFlags": [
+            "park_done"
+          ],
+          "next": "bird"
+        },
+        {
+          "id": "bird",
+          "speaker": "Você",
+          "text": "(...E um passarinho acabou de fazer cocô no meu ombro. Era o que faltava.)",
+          "next": ""
+        }
+      ]
+    },
+    {
+      "id": "dlg_kid_active",
+      "npcId": "kid_01",
+      "speaker": "Criança",
+      "taskId": "task_kite",
+      "taskState": "Active",
+      "start": "any_clue",
+      "nodes": [
+        {
+          "id": "any_clue",
+          "text": "Achou? Ela é vermelha, com um rabo comprido!",
+          "next": ""
+        }
+      ]
+    },
+    {
+      "id": "dlg_kid_completed",
+      "npcId": "kid_01",
+      "speaker": "Criança",
+      "taskId": "task_kite",
+      "taskState": "Completed",
+      "start": "back",
+      "nodes": [
+        {
+          "id": "back",
+          "text": "Olha como ela voa! Valeu, moço!",
+          "next": ""
+        }
+      ]
+    },
+    {
+      "id": "dlg_kid_failed",
+      "npcId": "kid_01",
+      "speaker": "Criança",
+      "taskId": "task_kite",
+      "taskState": "Failed",
+      "start": "back",
+      "nodes": [
+        {
+          "id": "back",
+          "speaker": "Você",
+          "text": "(Ela te olha de cara feia e esconde o rosto.)",
+          "next": ""
+        }
+      ]
+    },
+    {
+      "id": "dlg_kite_active",
+      "npcId": "kite_01",
+      "speaker": "Você",
+      "taskId": "task_kite",
+      "taskState": "Active",
+      "start": "shake",
+      "nodes": [
+        {
+          "id": "shake",
+          "text": "(Você sacode o galho com força...)",
+          "next": "fall"
+        },
+        {
+          "id": "fall",
+          "text": "(A pipa cai bem na sua cabeça. Agora é só levar pra menina.)",
+          "setFlags": [
+            "kite_found"
+          ],
+          "next": ""
+        }
+      ]
+    },
+    {
+      "id": "dlg_kite_default",
+      "npcId": "kite_01",
+      "speaker": "Você",
+      "start": "look",
+      "nodes": [
+        {
+          "id": "look",
+          "text": "(Uma pipa vermelha presa lá no alto da árvore.)",
+          "next": ""
+        }
       ]
     }
   ]

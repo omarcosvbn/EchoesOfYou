@@ -2,8 +2,43 @@
   "tasks": [
     {
       "id": "task_beggar_coin",
-      "title": "Uma moeda",
+      "title": "A única moeda",
       "description": "Um mendigo pede dinheiro.",
+      "empathyIfCompleted": 1.0,
+      "empathyIfFailed": 0.0
+    },
+    {
+      "id": "task_old_lady_cross",
+      "title": "Atravessar a rua",
+      "description": "Uma senhora precisa de ajuda para atravessar a rua.",
+      "empathyIfCompleted": 1.0,
+      "empathyIfFailed": 0.0
+    },
+    {
+      "id": "task_lost_dog",
+      "title": "O Hex sumiu",
+      "description": "Encontrar o cachorro perdido e levá-lo até a dona.",
+      "empathyIfCompleted": 1.0,
+      "empathyIfFailed": 0.0
+    },
+    {
+      "id": "task_artist_pose",
+      "title": "O retrato",
+      "description": "Uma artista quer desenhar você.",
+      "empathyIfCompleted": 1.0,
+      "empathyIfFailed": 0.0
+    },
+    {
+      "id": "task_fisher_rod",
+      "title": "Segurar a vara",
+      "description": "Um pescador precisa ir ao banheiro.",
+      "empathyIfCompleted": 1.0,
+      "empathyIfFailed": 0.0
+    },
+    {
+      "id": "task_kite",
+      "title": "A pipa presa",
+      "description": "Achar a pipa da menina presa numa árvore.",
       "empathyIfCompleted": 1.0,
       "empathyIfFailed": 0.0
     }

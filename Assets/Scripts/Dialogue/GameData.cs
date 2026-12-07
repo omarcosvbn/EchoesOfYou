@@ -19,13 +19,18 @@ public class DialogueChoice{
     public string next;
     public string action;   // "", "accept", "complete", "fail"
     public int coinCost;
+    public string[] setFlags;   // "name" sets a flag, "!name" clears it
 }
 
 [Serializable]
 public class DialogueNode{
     public string id;
+    public string speaker;      // optional, overrides the dialogue speaker (e.g. player thoughts)
     public string text;
     public string next;
+    public string[] conditions; // node is skipped (goes to next) when any condition fails
+    public string action;       // runs when the node is shown: "accept", "complete", "fail"
+    public string[] setFlags;
     public DialogueChoice[] choices;
 }
 
@@ -36,6 +41,7 @@ public class Dialogue{
     public string speaker;
     public string taskId;
     public string taskState;
+    public string[] conditions; // "task:<id>:<State>", "flag:<name>", prefix "!" to negate
     public string start;
     public DialogueNode[] nodes;
 
@@ -104,13 +110,14 @@ public static class GameData{
         return task;
     }
 
-    // npc id -> dialogue: the dialogue of this NPC whose task is currently in the matching state.
-    public static Dialogue FindDialogue(string npcId, Func<string, TaskState> getTaskState){
+    // npc id -> dialogue: the first dialogue of this NPC whose task state and conditions all match.
+    public static Dialogue FindDialogue(string npcId, TaskManager taskManager){
         EnsureLoaded();
         foreach(Dialogue dialogue in dialogues){
             if(dialogue.npcId != npcId) continue;
-            if(string.IsNullOrEmpty(dialogue.taskId)) return dialogue;
-            if(getTaskState(dialogue.taskId).ToString() == dialogue.taskState) return dialogue;
+            if(!string.IsNullOrEmpty(dialogue.taskId) && taskManager.GetState(dialogue.taskId).ToString() != dialogue.taskState) continue;
+            if(!taskManager.CheckAll(dialogue.conditions)) continue;
+            return dialogue;
         }
         return null;
     }

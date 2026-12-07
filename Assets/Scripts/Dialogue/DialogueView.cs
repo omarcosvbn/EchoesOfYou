@@ -26,8 +26,8 @@ public class DialogueView : MonoBehaviour{
                 DialogueChoice choice = choices[i];
                 bool affordable = coins >= choice.coinCost;
                 string line = (i + 1) + ") " + choice.text;
-                if(choice.coinCost > 0) line += " (" + choice.coinCost + " moeda)";
-                builder.AppendLine(affordable ? line : "<color=#888888>" + line + " - sem moedas</color>");
+                if(choice.coinCost > 0) line += " (" + choice.coinCost + " euro)";
+                builder.AppendLine(affordable ? line : "<color=#888888>" + line + " - sem dinheiro</color>");
             }
         }
         choicesText.text = builder.ToString();

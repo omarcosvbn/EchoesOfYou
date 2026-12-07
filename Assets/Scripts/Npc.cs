@@ -9,12 +9,21 @@ public class Npc : MonoBehaviour{
 
     public string Id => id;
     public bool IsInteractable { get; private set; }
+    public float DistanceToPlayer { get; private set; }
 
     GameObject interactable;
 
     void Start(){
         interactable = transform.Find("Interactable").gameObject;
         interactable.SetActive(false);
+    }
+
+    // A hidden NPC (e.g. by ConditionalActive) must not stay interactable.
+    void OnDisable(){
+        if(!IsInteractable) return;
+        IsInteractable = false;
+        PlayTestLogger.SetNearNpc(id, false);
+        PlayTestLogger.Write("event", "npc_out_of_range", id, 0f);
     }
 
     void Update(){
@@ -26,10 +35,9 @@ public class Npc : MonoBehaviour{
         }
 
         float distance = direction.magnitude;
+        DistanceToPlayer = distance;
         bool wasInteractable = IsInteractable;
-        IsInteractable = distance < interactionDistance &&
-                         Physics.Raycast(transform.position, direction.normalized, out RaycastHit hit, distance) &&
-                         hit.transform == player;
+        IsInteractable = distance < interactionDistance && CanSeePlayer(direction, distance);
 
         if(IsInteractable != wasInteractable){
             PlayTestLogger.SetNearNpc(id, IsInteractable);
@@ -37,5 +45,15 @@ public class Npc : MonoBehaviour{
         }
 
         interactable.SetActive(IsInteractable);
+    }
+
+    // Line of sight cast at the player's height, so short NPCs (like Hex) aren't blocked by curbs or low geometry.
+    bool CanSeePlayer(Vector3 direction, float distance){
+        Vector3 origin = transform.position;
+        origin.y = player.position.y;
+        if(!Physics.Raycast(origin, direction.normalized, out RaycastHit hit, distance + 0.5f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)){
+            return false;
+        }
+        return hit.transform == player || hit.transform.IsChildOf(player);
     }
 }
